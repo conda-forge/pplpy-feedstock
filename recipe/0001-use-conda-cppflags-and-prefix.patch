@@ -1,0 +1,13 @@
+--- a/meson.build
++++ b/meson.build
+@@ -13,8 +13,8 @@
+ ppl_config = find_program('ppl-config', required: false)
+ ppl_cpp_std_override = []
+ if ppl_config.found()
+-    ppl_cppflags = run_command(ppl_config, '--cppflags', check: true).stdout().strip().split()
+-    ppl_prefix = run_command(ppl_config, '--prefix', check: true).stdout().strip()
++    ppl_cppflags = run_command('sh', ['-c', 'echo $CPPFLAGS'], check: true).stdout().strip().split()
++    ppl_prefix = run_command('sh', ['-c', 'echo $PREFIX'], check: true).stdout().strip()
+     ppl_libdir = ppl_prefix / 'lib'
+     ppl_dep = declare_dependency(
+         compile_args: ppl_cppflags,

@@ -8,6 +8,8 @@ package:
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: edc53c9bc59a5de51eff05ea752d08d5152b50700576eb1f59ce1e2d7d35917e
+  patches:
+    - 0001-use-conda-cppflags-and-prefix.patch
 
 build:
   number: 0
